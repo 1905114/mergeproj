@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #101010;
+  --primary: #FACC15;
+  --primary-foreground: #000000;
+  --secondary: #FFFBEB;
+  --secondary-foreground: #78350F;
+  --muted: #F3F4F6;
+  --muted-foreground: #6B7280;
+  --accent: #FDE047;
+  --accent-foreground: #101010;
+  --border: #E5E7EB;
+  --input: #E5E7EB;
+  --ring: #FACC15;
+  --radius: 1rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui;
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-playfair-display), serif;
+  --font-outfit: var(--font-outfit), sans-serif;
+
+  /* Custom utility classes based on user specifications */
+  --text-heading-font-family: var(--font-playfair-display);
+  --text-heading-font-weight: 400;
+  --text-heading-font-size: 72px;
+  --text-heading-line-height: 72px;
+  --text-heading-letter-spacing: 0px;
+
+  --text-subtext-font-family: var(--font-outfit);
+  --text-subtext-font-weight: 500;
+  --text-subtext-font-size: 20px;
+  --text-subtext-line-height: 28px;
+  --text-subtext-letter-spacing: 0px;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+
+    to {
+      height: 0;
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  --animate-shimmer: shimmer 2s infinite ease-in-out;
+}
+
+.animate-hero-fade {
+  opacity: 0; /* Base state before animation */
+  animation: heroFadeUp 3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.1s;
+}
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-train {
+  opacity: 0;
+  animation: trainSlide 3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes trainSlide {
+  0% {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Dark mode overrides removed to enforce light theme */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Scroll Animation Styles */
+.scroll-word {
+  opacity: 0;
+  transform: translateY(15px);
+  filter: blur(4px);
+  display: inline-block;
+}
+
+.animate-in .scroll-word {
+  animation: animateTextIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes animateTextIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@layer utilities {
+  .heading-style {
+    font-family: var(--text-heading-font-family);
+    font-weight: var(--text-heading-font-weight);
+    font-size: 40px;
+    line-height: 44px;
+    letter-spacing: var(--text-heading-letter-spacing);
+    vertical-align: middle;
+  }
+
+  @media (min-width: 768px) {
+    .heading-style {
+      font-size: var(--text-heading-font-size);
+      line-height: var(--text-heading-line-height);
+    }
+  }
+
+  .subtext-style {
+    font-family: var(--text-subtext-font-family);
+    font-weight: var(--text-subtext-font-weight);
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: var(--text-subtext-letter-spacing);
+    vertical-align: middle;
+  }
+
+  @media (min-width: 768px) {
+    .subtext-style {
+      font-size: var(--text-subtext-font-size);
+      line-height: var(--text-subtext-line-height);
+    }
+  }
+}
+/* Prevent browser image dragging globally */
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+/* Force tailwind rebuild for booking components */
